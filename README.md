@@ -29,8 +29,9 @@ install a `git pull` is all a machine needs.
    cd ~/Projects/dotfiles && ./bootstrap.sh
    ```
    Log out and back in afterwards.
-5. Ghostty: follow the Ubuntu instructions at ghostty.org/docs/install/binary
-   (a snap or a community `.deb`; there is no official apt package).
+5. Ghostty: check ghostty.org/docs/install/binary first. If it is in the
+   Ubuntu archive for this release, `sudo apt install ghostty`; otherwise use
+   the snap or the community `.deb` listed there.
 6. Font: download `JetBrainsMono.zip` from the latest release at
    github.com/ryanoasis/nerd-fonts/releases, then
    ```bash
@@ -47,6 +48,23 @@ Optional, when needed:
   from source). PyTorch wheels bundle their own CUDA runtime and need only the
   driver. Use NVIDIA's apt repo instructions for the current Ubuntu release.
 - **Docker with GPU access**: Docker's apt repo, then NVIDIA Container Toolkit.
+
+Notes for Ubuntu 26.04 LTS (expected from the release, not yet confirmed on
+this setup; update this list after the first install):
+
+- **No frosted glass under GNOME.** 26.04's GNOME session is Wayland-only, and
+  GNOME honours Ghostty's `background-opacity` but not `background-blur`
+  (blur needs KDE). Expect clear rather than frosted glass. If text over busy
+  windows is hard to read, raise `background-opacity` in `ghostty/config`.
+- **`xclip` is redundant on Wayland.** `wl-clipboard` is what nvim's
+  clipboard uses there. `xclip` stays in `linux/apt-packages.txt` only for an
+  X11 session.
+- **Rust `sudo` and coreutils.** 26.04 ships sudo-rs and the uutils coreutils
+  by default. The bootstrap uses only common flags, but if a step fails with an
+  unexpected option error, suspect these first.
+- **Order matters.** Install VS Code (step 3) before running the bootstrap, or
+  the Brewfile's vim-extension line fails. That is harmless: re-run
+  `brew bundle` once `code` is on PATH.
 
 ### macOS
 
