@@ -1,0 +1,15 @@
+{
+    "vim.vimrc.enable": true,
+    "security.workspace.trust.untrustedFiles": "open",
+    "git.openRepositoryInParentFolders": "always",
+    "python.createEnvironment.trigger": "off",
+    "terminal.integrated.inheritEnv": false,
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "workbench.startupEditor": "none",
+    "editor.cursorBlinking": "solid",
+    "claudeCode.preferredLocation": "panel",
+    "editor.minimap.enabled": false,
+    "workbench.colorTheme": "Dark Modern",
+    "workbench.preferredDarkColorTheme": "Dark Modern",
+    "terminal.integrated.initialHint": false
+}

@@ -1,0 +1,5 @@
+**/.claude/settings.local.json
+**/.claude/worktrees/
+.DS_Store
+# direnv: per-machine environment files, never committed to the repo they sit in.
+.envrc

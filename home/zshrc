@@ -1,0 +1,24 @@
+PROMPT='%n: %1~ %# '
+
+bindkey -v
+
+# Prepended here rather than in zprofile so it stays ahead of homebrew on PATH.
+# `claude` and `uv tool` installs live here.
+export PATH="$HOME/.local/bin:$PATH"
+
+# Worktrees: wt new / wt ls / wt prune. See zsh/worktree.zsh.
+[[ -s "$HOME/.zsh/worktree.zsh" ]] && source "$HOME/.zsh/worktree.zsh"
+
+# Machine-specific additions: an overlay repo links *.zsh files here (for
+# example a conda init block). Sourced in name order.
+for f in "$HOME"/.config/zsh/conf.d/*.zsh(N); do
+  source "$f"
+done
+unset f
+
+# Machine-local settings and secrets. Never committed anywhere.
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+# direnv: loads a directory's .envrc on cd in and unloads it on cd out. Kept
+# last so its prompt hook runs after everything else has touched PATH.
+command -v direnv >/dev/null && eval "$(direnv hook zsh)"

@@ -1,0 +1,17 @@
+[user]
+	name = Jared Clabaugh
+[include]
+	# Email lives in its own file so another identity can include it by path.
+	path = ~/.config/git/identity
+[init]
+	defaultBranch = main
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
+[include]
+	# Machine-specific overrides, e.g. a different email on a work machine.
+	# Missing on most machines; git ignores a missing include.
+	path = ~/.gitconfig.local

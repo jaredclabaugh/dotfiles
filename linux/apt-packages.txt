@@ -1,0 +1,11 @@
+# Ubuntu system layer, installed by bootstrap.sh with apt. One package per line.
+build-essential
+curl
+file
+git
+procps
+zsh
+unzip
+python3-venv
+wl-clipboard
+xclip

@@ -1,0 +1,36 @@
+# ~/.config/ghostty/config
+
+# --- window ---
+window-width = 100
+window-height = 25
+macos-titlebar-style = transparent
+window-padding-x = 14
+window-padding-y = 14
+window-padding-balance = true
+window-padding-color = extend
+
+# --- frosted glass ---
+background-opacity = 0.88
+background-blur = 40
+macos-window-shadow = true
+
+# --- color ---
+theme = GitHub Dark Default
+bold-is-bright = false
+minimum-contrast = 1.1
+
+# --- font ---
+# The Nerd Font build of the same typeface. Same design and the same
+# Medium weight, plus the glyphs telescope and oil use for file icons,
+# which plain JetBrains Mono renders as tofu boxes.
+font-family = "JetBrainsMono Nerd Font"
+font-style = Medium
+font-size = 13.0
+font-feature = -calt
+font-feature = -clig
+font-feature = -liga
+
+# --- cursor ---
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor

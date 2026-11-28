@@ -1,0 +1,7 @@
+{
+  "worktree": {
+    "baseRef": "head"
+  },
+  "tui": "fullscreen",
+  "theme": "dark-ansi"
+}
