@@ -28,7 +28,8 @@ install a `git pull` is all a machine needs.
    ```bash
    cd ~/Projects/dotfiles && ./bootstrap.sh
    ```
-   Log out and back in afterwards.
+   Log out and back in before installing anything else, so installers see
+   zsh (see "Shell: zsh everywhere" below).
 5. Ghostty: check ghostty.org/docs/install/binary first. If it is in the
    Ubuntu archive for this release, `sudo apt install ghostty`; otherwise use
    the snap or the community `.deb` listed there.
@@ -92,6 +93,27 @@ this setup; update this list after the first install):
    `.venv`, so add ipython there with `uv add --dev ipython`.
 4. Optional, Claude Code: `curl -fsSL https://claude.ai/install.sh | bash`. Its
    settings are already linked from `claude/settings.json`.
+
+## Shell: zsh everywhere
+
+zsh is the login shell on every machine, including Ubuntu, which defaults to
+bash. `bootstrap.sh` switches it with `chsh`, and it takes effect at the next
+login.
+
+Installers decide which file to edit by reading `$SHELL`, which comes from the
+login shell. So:
+
+- **Install things only after logging back in from the bootstrap.** Before
+  that, `$SHELL` still says bash, and installers write their setup to
+  `~/.bashrc` or `~/.profile`, which zsh never reads. Check with
+  `echo $SHELL`: it should end in `zsh`.
+- **Some installers write to the bash files regardless.** If a newly
+  installed tool is "command not found" in a new terminal, look at the end of
+  `~/.bashrc` and `~/.profile` for what it added. Move the line to
+  `~/.zshrc.local` if it is for this machine only, or into `home/zshrc` if
+  every machine should have it.
+- Ubuntu's own `~/.bashrc` and `~/.profile` are left alone. Nothing here reads
+  them.
 
 ## Layout
 
