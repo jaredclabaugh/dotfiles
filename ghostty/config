@@ -1,8 +1,8 @@
 # ~/.config/ghostty/config
 
 # --- window ---
-window-width = 100
-window-height = 25
+window-width = 135
+window-height = 45
 macos-titlebar-style = transparent
 window-padding-x = 14
 window-padding-y = 14
@@ -10,7 +10,7 @@ window-padding-balance = true
 window-padding-color = extend
 
 # --- frosted glass ---
-background-opacity = 0.88
+background-opacity = 0.98
 background-blur = 40
 macos-window-shadow = true
 
@@ -25,7 +25,7 @@ minimum-contrast = 1.1
 # which plain JetBrains Mono renders as tofu boxes.
 font-family = "JetBrainsMono Nerd Font"
 font-style = Medium
-font-size = 13.0
+font-size = 12.0
 font-feature = -calt
 font-feature = -clig
 font-feature = -liga
