@@ -15,8 +15,8 @@ DRY=0
 TS="$(date +%Y%m%d-%H%M%S)"
 
 case "$(uname -s)" in
-  Darwin) VSCODE_USER="$HOME/Library/Application Support/Code/User" ;;
-  *)      VSCODE_USER="$HOME/.config/Code/User" ;;
+  Darwin) VSCODE_USER="$HOME/Library/Application Support/Code/User"; GHOSTTY_OS=macos ;;
+  *)      VSCODE_USER="$HOME/.config/Code/User"; GHOSTTY_OS=linux ;;
 esac
 
 # An overlay repo registers itself here. Targets already linked into it belong
@@ -72,6 +72,7 @@ link zsh/worktree.zsh           "$HOME/.zsh/worktree.zsh"
 link config/git/ignore          "$HOME/.config/git/ignore"
 link config/git/identity        "$HOME/.config/git/identity"
 link ghostty/config             "$HOME/.config/ghostty/config"
+link ghostty/$GHOSTTY_OS.conf   "$HOME/.config/ghostty/os.conf"
 link nvim                       "$HOME/.config/nvim"
 link ipython/00-autoreload.py   "$HOME/.ipython/profile_default/startup/00-autoreload.py"
 link claude/settings.json       "$HOME/.claude/settings.json"

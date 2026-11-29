@@ -17,7 +17,7 @@ local CLEAR = {
   "WinBar", "WinBarNC", "WinSeparator", "LineNr", "CursorLineNr",
 }
 
--- Floats stay opaque on purpose. A transparent float over 0.88 glass shows the
+-- Floats stay opaque on purpose. A transparent float over translucent glass shows the
 -- buffer text AND the desktop through it, which is unreadable. A raised surface
 -- reads as a deliberate layer instead.
 local RAISED_GROUPS = {

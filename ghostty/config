@@ -1,8 +1,12 @@
 # ~/.config/ghostty/config
+#
+# Shared by macOS and Linux. Window size, opacity and font size differ by OS
+# and live in macos.conf / linux.conf, which install.sh links to
+# ~/.config/ghostty/os.conf. Ghostty resolves the include relative to the link,
+# and loads it after this whole file, so its values win.
+config-file = ?os.conf
 
 # --- window ---
-window-width = 135
-window-height = 50
 macos-titlebar-style = transparent
 window-padding-x = 14
 window-padding-y = 14
@@ -10,7 +14,6 @@ window-padding-balance = true
 window-padding-color = extend
 
 # --- frosted glass ---
-background-opacity = 0.98
 background-blur = 40
 macos-window-shadow = true
 
@@ -25,7 +28,6 @@ minimum-contrast = 1.1
 # which plain JetBrains Mono renders as tofu boxes.
 font-family = "JetBrainsMono Nerd Font"
 font-style = Medium
-font-size = 12.0
 font-feature = -calt
 font-feature = -clig
 font-feature = -liga
