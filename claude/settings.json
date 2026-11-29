@@ -2,6 +2,12 @@
   "worktree": {
     "baseRef": "head"
   },
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
-  "theme": "dark-ansi"
+  "theme": "dark-ansi",
+  "model": "sonnet"
 }
