@@ -56,7 +56,7 @@ Notes for Ubuntu 26.04 LTS (confirmed on the first install, 26.04.1):
   `sudo apt install ghostty`. No snap or community `.deb` needed.
 - **No frosted glass under GNOME.** The session is Wayland-only, and GNOME
   honours Ghostty's `background-opacity` but not `background-blur` (blur needs
-  KDE). `ghostty/config` is shared, and its `background-opacity` is 0.98 (it was
+  KDE). `ghostty/linux.conf` sets `background-opacity` to 0.98 (macOS keeps
   0.88): without blur, a lower value is just clear glass, which hurts
   legibility.
 - **`xclip` is redundant on Wayland.** `wl-clipboard` is what nvim's
@@ -145,6 +145,7 @@ login shell. So:
 | `config/git/ignore` | `~/.config/git/ignore` |
 | `config/git/identity` | `~/.config/git/identity` |
 | `ghostty/config` | `~/.config/ghostty/config` |
+| `ghostty/macos.conf` or `ghostty/linux.conf` | `~/.config/ghostty/os.conf` (window size, opacity, font size per OS) |
 | `nvim/` | `~/.config/nvim` |
 | `ipython/00-autoreload.py` | `~/.ipython/profile_default/startup/` |
 | `claude/settings.json` | `~/.claude/settings.json` |
@@ -188,7 +189,8 @@ and `vim.lsp.enable()`. `nvim-lspconfig` is on the runtimepath only to supply
 the per-server data those read, and mason installs the servers.
 
 **The colorscheme is transparent, and that is the point.** `ghostty/config`
-runs a translucent `background-opacity` (0.98) with `background-blur = 40`. An
+runs a translucent `background-opacity` (0.88 on macOS with blur, 0.98 on
+Linux without) and `background-blur = 40`. An
 opaque colorscheme would paint over that, so going in and out of nvim would look like
 switching applications. `github_dark_default` is generated from the same GitHub
 Primer palette as the Ghostty theme, so the match is exact. Floats and the
