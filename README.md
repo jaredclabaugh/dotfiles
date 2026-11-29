@@ -109,7 +109,8 @@ Notes for Ubuntu 26.04 LTS (confirmed on the first install, 26.04.1):
    (clippy as the check, `<leader>cf` runs rustfmt). Needs `build-essential`
    for the linker. Update with `rustup update`.
 5. Optional, Claude Code: `curl -fsSL https://claude.ai/install.sh | bash`. Its
-   settings are already linked from `claude/settings.json`.
+   settings and global instructions are already linked from
+   `claude/settings.json` and `claude/CLAUDE.md`.
 
 ## Shell: zsh everywhere
 
@@ -147,6 +148,7 @@ login shell. So:
 | `nvim/` | `~/.config/nvim` |
 | `ipython/00-autoreload.py` | `~/.ipython/profile_default/startup/` |
 | `claude/settings.json` | `~/.claude/settings.json` |
+| `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` |
 | `vscode/settings.json` | VS Code user `settings.json` (macOS or Linux path) |
 
 Not linked: `Brewfile` (read by `brew bundle`), `linux/apt-packages.txt` (read
