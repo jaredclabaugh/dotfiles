@@ -75,6 +75,7 @@ link ghostty/config             "$HOME/.config/ghostty/config"
 link nvim                       "$HOME/.config/nvim"
 link ipython/00-autoreload.py   "$HOME/.ipython/profile_default/startup/00-autoreload.py"
 link claude/settings.json       "$HOME/.claude/settings.json"
+link claude/CLAUDE.md           "$HOME/.claude/CLAUDE.md"
 link vscode/settings.json       "$VSCODE_USER/settings.json"
 
 say
