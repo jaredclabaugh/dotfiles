@@ -2,7 +2,7 @@
 -- generated from the same GitHub Primer palette, so this is a true match
 -- rather than an approximation.
 --
--- Transparency is the whole point. Ghostty runs background-opacity 0.88 with
+-- Transparency is the whole point. Ghostty runs a translucent background-opacity with
 -- background-blur 40, and an opaque colorscheme would paint over the frosted
 -- glass -- which is exactly the seam this config exists to remove.
 

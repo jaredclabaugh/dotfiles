@@ -50,22 +50,30 @@ Optional, when needed:
   driver. Use NVIDIA's apt repo instructions for the current Ubuntu release.
 - **Docker with GPU access**: Docker's apt repo, then NVIDIA Container Toolkit.
 
-Notes for Ubuntu 26.04 LTS (expected from the release, not yet confirmed on
-this setup; update this list after the first install):
+Notes for Ubuntu 26.04 LTS (confirmed on the first install, 26.04.1):
 
-- **No frosted glass under GNOME.** 26.04's GNOME session is Wayland-only, and
-  GNOME honours Ghostty's `background-opacity` but not `background-blur`
-  (blur needs KDE). Expect clear rather than frosted glass. If text over busy
-  windows is hard to read, raise `background-opacity` in `ghostty/config`.
+- **Ghostty is in the Ubuntu archive** (1.3.0), so step 5 is just
+  `sudo apt install ghostty`. No snap or community `.deb` needed.
+- **No frosted glass under GNOME.** The session is Wayland-only, and GNOME
+  honours Ghostty's `background-opacity` but not `background-blur` (blur needs
+  KDE). `ghostty/config` is shared, and its `background-opacity` is 0.98 (it was
+  0.88): without blur, a lower value is just clear glass, which hurts
+  legibility.
 - **`xclip` is redundant on Wayland.** `wl-clipboard` is what nvim's
   clipboard uses there. `xclip` stays in `linux/apt-packages.txt` only for an
   X11 session.
 - **Rust `sudo` and coreutils.** 26.04 ships sudo-rs and the uutils coreutils
-  by default. The bootstrap uses only common flags, but if a step fails with an
-  unexpected option error, suspect these first.
+  (`ls` is uutils; `cp` is still GNU). The bootstrap ran cleanly on them, but
+  if a future step fails with an unexpected option error, suspect these
+  first. One known quirk: uutils `tail -5` is rejected, use `tail -n 5`.
+- **Python:** the system Python is 3.14 and Homebrew's is 3.15. Run
+  `uv python install` so projects get a uv-managed interpreter instead of
+  either of those.
 - **Order matters.** Install VS Code (step 3) before running the bootstrap, or
   the Brewfile's vim-extension line fails. That is harmless: re-run
   `brew bundle` once `code` is on PATH.
+- **The Claude installer appends a `PATH` line to `~/.bashrc`.** Harmless:
+  `home/zshrc` already puts `~/.local/bin` on PATH.
 
 ### macOS
 
@@ -169,8 +177,8 @@ and `vim.lsp.enable()`. `nvim-lspconfig` is on the runtimepath only to supply
 the per-server data those read, and mason installs the servers.
 
 **The colorscheme is transparent, and that is the point.** `ghostty/config`
-runs `background-opacity = 0.88` with `background-blur = 40`. An opaque
-colorscheme would paint over that, so going in and out of nvim would look like
+runs a translucent `background-opacity` (0.98) with `background-blur = 40`. An
+opaque colorscheme would paint over that, so going in and out of nvim would look like
 switching applications. `github_dark_default` is generated from the same GitHub
 Primer palette as the Ghostty theme, so the match is exact. Floats and the
 completion menu keep an opaque background on purpose: a transparent float over
