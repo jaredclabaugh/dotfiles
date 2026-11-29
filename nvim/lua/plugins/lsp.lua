@@ -83,7 +83,14 @@ return {
 
       -- No SQL language server: sqls is effectively unmaintained. SQL gets
       -- treesitter for syntax, plus whatever linter and REPL an overlay adds.
-      vim.lsp.enable({ "basedpyright", "ruff", "lua_ls", "yamlls", "jsonls" })
+      -- rust-analyzer comes from rustup (`-c rust-analyzer`), not mason, so it
+      -- always matches the project's toolchain. Machines without Rust simply
+      -- have no binary and the server never starts. Clippy is the on-save check.
+      vim.lsp.config("rust_analyzer", {
+        settings = { ["rust-analyzer"] = { check = { command = "clippy" } } },
+      })
+
+      vim.lsp.enable({ "basedpyright", "ruff", "lua_ls", "yamlls", "jsonls", "rust_analyzer" })
 
       vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(ev)

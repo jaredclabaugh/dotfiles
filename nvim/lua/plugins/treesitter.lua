@@ -8,7 +8,7 @@ return {
   config = function()
     require("nvim-treesitter.configs").setup({
       ensure_installed = {
-        "sql", "python", "lua", "yaml", "json", "toml",
+        "sql", "python", "lua", "rust", "yaml", "json", "toml",
         "markdown", "markdown_inline", "bash", "diff",
         "vim", "vimdoc", "query",
       },

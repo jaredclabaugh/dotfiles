@@ -31,3 +31,7 @@ end
 # Installed through the `code` CLI, so VS Code has to be installed first. On
 # Linux that is the apt step in the README.
 vscode "vscodevim.vim"
+vscode "rust-lang.rust-analyzer"
+
+# Rust is deliberately not a brew formula: rustup comes from its own installer
+# (see the README), which manages toolchains under ~/.cargo and ~/.rustup.

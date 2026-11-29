@@ -6,6 +6,9 @@ bindkey -v
 # `claude` and `uv tool` installs live here.
 export PATH="$HOME/.local/bin:$PATH"
 
+# Rust (rustup). Only if installed; see the README. Same reasoning as above.
+[[ -d "$HOME/.cargo/bin" ]] && export PATH="$HOME/.cargo/bin:$PATH"
+
 # Worktrees: wt new / wt ls / wt prune. See zsh/worktree.zsh.
 [[ -s "$HOME/.zsh/worktree.zsh" ]] && source "$HOME/.zsh/worktree.zsh"
 

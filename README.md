@@ -99,7 +99,16 @@ Notes for Ubuntu 26.04 LTS (confirmed on the first install, 26.04.1):
 3. Python is `uv`: `uv python install`, and per project `uv init` / `uv sync`.
    The nvim Python REPL (`<leader>sr` in a `.py` file) uses the project's
    `.venv`, so add ipython there with `uv add --dev ipython`.
-4. Optional, Claude Code: `curl -fsSL https://claude.ai/install.sh | bash`. Its
+4. Optional, Rust (personal machines; everything here is inert without it):
+   ```bash
+   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path -c rust-analyzer
+   ```
+   `--no-modify-path` keeps the installer out of `~/.bashrc` and `~/.profile`;
+   `home/zshrc` adds `~/.cargo/bin` to PATH when it exists. The default profile
+   includes clippy and rustfmt, and nvim uses the rustup `rust-analyzer`
+   (clippy as the check, `<leader>cf` runs rustfmt). Needs `build-essential`
+   for the linker. Update with `rustup update`.
+5. Optional, Claude Code: `curl -fsSL https://claude.ai/install.sh | bash`. Its
    settings are already linked from `claude/settings.json`.
 
 ## Shell: zsh everywhere
@@ -199,5 +208,5 @@ Nothing formats on save. `<leader>cf` formats, `<leader>cl` lints.
 
 ## Not in this repo
 
-Helix, tmux, WezTerm and Rust were all tried and dropped. Do not reinstall them
+Helix, tmux and WezTerm were all tried and dropped. Do not reinstall them
 by reflex.

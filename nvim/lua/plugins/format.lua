@@ -18,6 +18,7 @@ return {
         formatters_by_ft = vim.tbl_extend("force", {
           python = { "ruff_organize_imports", "ruff_format" },
           lua = { "stylua" },
+          rust = { "rustfmt" },
         }, ext.formatters_by_ft),
         formatters = ext.formatters,
       }
