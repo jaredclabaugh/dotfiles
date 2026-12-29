@@ -77,16 +77,24 @@ Notes for Ubuntu 26.04 LTS (confirmed on the first install, 26.04.1):
 
 ### macOS
 
-1. `xcode-select --install` (git and compilers), then clone:
+1. Install Homebrew from an admin account. It asks for your password, and
+   installs the Xcode command line tools (git and compilers) if they are missing:
+   ```bash
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+   Do this before the bootstrap, whose own Homebrew install cannot prompt for a
+   password. Skip the installer's "Next steps" about PATH: `home/zprofile`
+   handles it.
+2. Clone this repo:
    ```bash
    mkdir -p ~/Projects && git clone https://github.com/jaredclabaugh/dotfiles.git ~/Projects/dotfiles
    ```
-2. `cd ~/Projects/dotfiles && ./bootstrap.sh`. It installs Homebrew and
-   everything in the Brewfile, including Ghostty, VS Code and the font, then
-   links the config. If the vscode line fails because `code` is not on PATH
-   yet, open VS Code once, run "Shell Command: Install 'code' command in PATH",
-   and re-run `brew bundle`.
-3. Continue with **Both** below.
+3. `cd ~/Projects/dotfiles && ./bootstrap.sh`. It installs everything in the
+   Brewfile, including Ghostty, VS Code and the font, then links the config. If
+   the vscode line fails because `code` is not on PATH yet, open VS Code once,
+   run "Shell Command: Install 'code' command in PATH", and re-run
+   `brew bundle`.
+4. Continue with **Both** below.
 
 ### Both
 
