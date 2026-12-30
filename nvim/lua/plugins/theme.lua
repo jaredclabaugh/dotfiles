@@ -1,14 +1,9 @@
--- GitHub Dark Default, matching ~/.config/ghostty/config exactly. Both are
--- generated from the same GitHub Primer palette, so this is a true match
--- rather than an approximation.
+-- Tokyo Night (night), matching the "TokyoNight Night" theme in
+-- ~/.config/ghostty/config.
 --
 -- Transparency is the whole point. Ghostty runs a translucent background-opacity with
 -- background-blur 40, and an opaque colorscheme would paint over the frosted
 -- glass -- which is exactly the seam this config exists to remove.
-
--- Primer ramp, for the surfaces deliberately left opaque.
-local RAISED = "#161b22" -- canvas.overlay
-local BORDER = "#30363d" -- border.default
 
 -- Cleared, so the terminal background shows through.
 local CLEAR = {
@@ -30,38 +25,40 @@ local BORDERED_GROUPS = {
   "TelescopeResultsBorder", "TelescopePreviewBorder",
 }
 
-local function groups()
-  local g = {}
+-- `c` is the plugin's own palette.
+local function groups(g, c)
   for _, name in ipairs(CLEAR) do
-    g[name] = { bg = "NONE" }
+    -- A group may be a link (a string): follow it so its colors are kept.
+    local hl = g[name]
+    while type(hl) == "string" do
+      hl = g[hl]
+    end
+    g[name] = vim.tbl_extend("force", hl or {}, { bg = "NONE" })
   end
   for _, name in ipairs(RAISED_GROUPS) do
-    g[name] = { bg = RAISED }
+    g[name] = { bg = c.bg_float }
   end
   for _, name in ipairs(BORDERED_GROUPS) do
-    g[name] = { bg = RAISED, fg = BORDER }
+    g[name] = { bg = c.bg_float, fg = c.border_highlight }
   end
-  g.PmenuSel = { bg = BORDER }
-  return g
+  g.PmenuSel = { bg = c.bg_highlight }
 end
 
 return {
-  "projekt0n/github-nvim-theme",
-  name = "github-theme",
+  "folke/tokyonight.nvim",
   lazy = false,
   priority = 1000, -- must load before anything else sets a highlight
   config = function()
-    require("github-theme").setup({
-      options = {
-        transparent = true,
-        -- Ghostty owns the 16-colour palette. If nvim pushed its own, a
-        -- :terminal buffer would stop matching the shell outside nvim.
-        terminal_colors = false,
-        dim_inactive = false, -- dimming NormalNC re-introduces a seam
-        styles = { comments = "italic", keywords = "NONE", functions = "NONE" },
-      },
-      groups = { all = groups() },
+    require("tokyonight").setup({
+      style = "night",
+      transparent = true,
+      -- Ghostty owns the 16-colour palette. If nvim pushed its own, a
+      -- :terminal buffer would stop matching the shell outside nvim.
+      terminal_colors = false,
+      dim_inactive = false, -- dimming NormalNC re-introduces a seam
+      styles = { comments = { italic = true }, keywords = {}, functions = {} },
+      on_highlights = groups,
     })
-    vim.cmd.colorscheme("github_dark_default")
+    vim.cmd.colorscheme("tokyonight-night")
   end,
 }

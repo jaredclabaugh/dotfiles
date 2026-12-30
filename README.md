@@ -200,8 +200,8 @@ the per-server data those read, and mason installs the servers.
 runs a translucent `background-opacity` (0.88 on macOS with blur, 0.98 on
 Linux without) and `background-blur = 40`. An
 opaque colorscheme would paint over that, so going in and out of nvim would look like
-switching applications. `github_dark_default` is generated from the same GitHub
-Primer palette as the Ghostty theme, so the match is exact. Floats and the
+switching applications. `tokyonight-night` uses the same
+Tokyo Night palette as the Ghostty theme, so the two match. Floats and the
 completion menu keep an opaque background on purpose: a transparent float over
 glass is unreadable.
 

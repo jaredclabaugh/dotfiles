@@ -38,7 +38,7 @@ require("lazy").setup({
     { import = "plugins" },
     has_overlay and { import = "overlay.plugins" } or nil,
   },
-  install = { colorscheme = { "github_dark_default" } },
+  install = { colorscheme = { "tokyonight-night" } },
   checker = { enabled = false },          -- no background update chatter
   change_detection = { notify = false },
   -- No plugin here is a luarocks package, and leaving this on makes

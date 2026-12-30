@@ -6,7 +6,7 @@ return {
     -- Blank the section backgrounds so the statusline stays as transparent as
     -- the buffer above it. Guarded: if the theme module is not shipped under
     -- this name, fall back to lualine's own derivation from the colorscheme.
-    local ok, theme = pcall(require, "lualine.themes.github_dark_default")
+    local ok, theme = pcall(require, "lualine.themes.tokyonight-night")
     if ok then
       for _, mode in pairs(theme) do
         if type(mode) == "table" then
