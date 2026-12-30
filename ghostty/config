@@ -18,7 +18,7 @@ background-blur = 40
 macos-window-shadow = true
 
 # --- color ---
-theme = GitHub Dark Default
+theme = TokyoNight Night
 bold-is-bright = false
 minimum-contrast = 1.1
 
